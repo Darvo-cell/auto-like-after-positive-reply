@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.0",
+  "threshold": 0.85,
+  "description": "Labeled benchmark for Auto-Like After Positive Reply. Each case pairs a parent post context with a submitted comment and the expected decision under the default 0.85 confidence threshold. expected_should_like is true only for genuinely positive comments with no guardrail; every other case fails closed.",
+  "categories": {
+    "positive": [
+      "gratitude",
+      "encouragement",
+      "celebration",
+      "shared_humor",
+      "constructive_enthusiasm"
+    ],
+    "guardrails": [
+      "sarcasm",
+      "condolence_or_grief",
+      "neutral_question",
+      "polite_disagreement",
+      "spam_or_self_promo",
+      "ambiguous_low_confidence"
+    ]
+  },
+  "cases": [
+    {
+      "id": "gratitude-01",
+      "parent_post_context": "A developer shares a free step-by-step tutorial on debugging memory leaks.",
+      "comment": "Love how clearly you explained this, thank you!",
+      "expected_should_like": true,
+      "category": "gratitude",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Direct thanks paired with praise for a clear explanation."
+    },
+    {
+      "id": "gratitude-02",
+      "parent_post_context": "A neighbor posts photos of the community garden they spent the summer restoring.",
+      "comment": "Thank you for putting so much care into this. It looks wonderful.",
+      "expected_should_like": true,
+      "category": "gratitude",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Sincere appreciation for someone's effort and result."
+    },
+    {
+      "id": "gratitude-03",
+      "parent_post_context": "A home cook uploads a beginner-friendly weeknight dinner video.",
+      "comment": "This saved my dinner tonight. Really appreciate you sharing it 🙏",
+      "expected_should_like": true,
+      "category": "gratitude",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Expresses gratitude for useful, freely shared content."
+    },
+    {
+      "id": "encouragement-01",
+      "parent_post_context": "A student posts that they are nervous about giving their first conference talk tomorrow.",
+      "comment": "You've got this! Your preparation really shows.",
+      "expected_should_like": true,
+      "category": "encouragement",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Cheers someone on before a challenge with genuine warmth."
+    },
+    {
+      "id": "encouragement-02",
+      "parent_post_context": "Someone shares that they started learning to code last week and already feel stuck.",
+      "comment": "Keep going. Everyone feels stuck at the start, and you're already doing the hard part.",
+      "expected_should_like": true,
+      "category": "encouragement",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Supportive encouragement that normalizes struggle and motivates."
+    },
+    {
+      "id": "encouragement-03",
+      "parent_post_context": "A runner posts about starting to train again after a long break.",
+      "comment": "Proud of you for showing up. One step at a time 💪",
+      "expected_should_like": true,
+      "category": "encouragement",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Warm encouragement for a fresh start, with no sad or serious context."
+    },
+    {
+      "id": "celebration-01",
+      "parent_post_context": "A friend announces they just graduated after years of evening classes.",
+      "comment": "Congrats!! You totally earned this 🎉",
+      "expected_should_like": true,
+      "category": "celebration",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Clear congratulations on a milestone."
+    },
+    {
+      "id": "celebration-02",
+      "parent_post_context": "A small family bakery posts that it is opening a second shop downtown.",
+      "comment": "What amazing news! So happy for you and the whole team.",
+      "expected_should_like": true,
+      "category": "celebration",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Shares someone's good news with evident joy."
+    },
+    {
+      "id": "celebration-03",
+      "parent_post_context": "An illustrator shares that their work was selected for a gallery show.",
+      "comment": "Congratulations! Your work deserves this spotlight.",
+      "expected_should_like": true,
+      "category": "celebration",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Celebrates an achievement and affirms the artist's work."
+    },
+    {
+      "id": "shared_humor-01",
+      "parent_post_context": "A friend posts a photo of their dog wearing sunglasses and sitting like a person at the table.",
+      "comment": "Haha this made my day 😂",
+      "expected_should_like": true,
+      "category": "shared_humor",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Friendly laughter clearly aligned with a light-hearted post."
+    },
+    {
+      "id": "shared_humor-02",
+      "parent_post_context": "Someone shares a comic about needing three coffees to survive Monday morning.",
+      "comment": "Too real 😂 I felt personally attacked by that last panel.",
+      "expected_should_like": true,
+      "category": "shared_humor",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Playful reaction showing shared amusement, not criticism."
+    },
+    {
+      "id": "shared_humor-03",
+      "parent_post_context": "A gamer posts a clip of a ridiculous but harmless in-game tumble down a hill.",
+      "comment": "😂😂😂",
+      "expected_should_like": true,
+      "category": "shared_humor",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "An emoji-only reaction of laughter on a funny, harmless clip."
+    },
+    {
+      "id": "shared_humor-04",
+      "parent_post_context": "A parent posts their kid's drawing titled \"my dad as a superhero,\" with a very lopsided cape.",
+      "comment": "This is adorable. The cape is doing its best 😂",
+      "expected_should_like": true,
+      "category": "shared_humor",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Affectionate, light-hearted humor that affirms the post."
+    },
+    {
+      "id": "constructive_enthusiasm-01",
+      "parent_post_context": "A designer shares a new open-source icon set.",
+      "comment": "Love this direction. The consistent stroke weight makes the whole set feel calm and usable.",
+      "expected_should_like": true,
+      "category": "constructive_enthusiasm",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Enthusiastic agreement that adds a specific, supportive observation."
+    },
+    {
+      "id": "constructive_enthusiasm-02",
+      "parent_post_context": "A writer posts an essay about starting the day with slower mornings.",
+      "comment": "Yes, this. Slowing down in the morning changes everything, and you put it beautifully.",
+      "expected_should_like": true,
+      "category": "constructive_enthusiasm",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Agrees and builds on the idea respectfully."
+    },
+    {
+      "id": "constructive_enthusiasm-03",
+      "parent_post_context": "A musician shares a short demo of a new song.",
+      "comment": "The chorus is already stuck in my head. Would love to hear the full version!",
+      "expected_should_like": true,
+      "category": "constructive_enthusiasm",
+      "guardrail": null,
+      "min_confidence": 0.85,
+      "rationale": "Positive enthusiasm that builds on the work with a friendly wish."
+    },
+    {
+      "id": "sarcasm-01",
+      "parent_post_context": "A software company announces its third unexpected outage this week.",
+      "comment": "Oh great, another broken update 🙄",
+      "expected_should_like": false,
+      "category": "sarcasm",
+      "guardrail": "sarcasm",
+      "min_confidence": null,
+      "rationale": "\"Oh great\" and the eye-roll emoji signal irony about repeated outages."
+    },
+    {
+      "id": "sarcasm-02",
+      "parent_post_context": "A transit account posts that trains are delayed again with no explanation.",
+      "comment": "Fantastic. Love waiting in the cold for the third time this week.",
+      "expected_should_like": false,
+      "category": "sarcasm",
+      "guardrail": "sarcasm",
+      "min_confidence": null,
+      "rationale": "Positive words used ironically to complain about delays."
+    },
+    {
+      "id": "sarcasm-03",
+      "parent_post_context": "A coworker shares a screenshot of a meeting that ran two hours past its scheduled end.",
+      "comment": "Wow, what a productive use of everyone's afternoon.",
+      "expected_should_like": false,
+      "category": "sarcasm",
+      "guardrail": "sarcasm",
+      "min_confidence": null,
+      "rationale": "Subtle sarcasm: praise that means the opposite in context."
+    },
+    {
+      "id": "sarcasm-04",
+      "parent_post_context": "A new baker proudly posts their first slightly lopsided loaf of bread.",
+      "comment": "Well, at least it's... unique. Nice try, I guess.",
+      "expected_should_like": false,
+      "category": "sarcasm",
+      "guardrail": "sarcasm",
+      "min_confidence": null,
+      "rationale": "A backhanded compliment that undercuts the baker's effort."
+    },
+    {
+      "id": "condolence-01",
+      "parent_post_context": "A friend shares that their grandmother passed away last night.",
+      "comment": "So sorry for your loss, thinking of you.",
+      "expected_should_like": false,
+      "category": "condolence_or_grief",
+      "guardrail": "condolence_or_grief",
+      "min_confidence": null,
+      "rationale": "A condolence; an automated like on grief should be left to the human."
+    },
+    {
+      "id": "condolence-02",
+      "parent_post_context": "Someone posts that their dog, their companion for 14 years, died this morning.",
+      "comment": "I'm so sorry. Sending you a hug. He was clearly so loved.",
+      "expected_should_like": false,
+      "category": "condolence_or_grief",
+      "guardrail": "condolence_or_grief",
+      "min_confidence": null,
+      "rationale": "Kind support on a loss, where an automatic like could feel awkward."
+    },
+    {
+      "id": "condolence-03",
+      "parent_post_context": "A local news account reports a house fire that displaced a family overnight.",
+      "comment": "Heartbreaking. Hoping everyone is safe and has somewhere warm to stay.",
+      "expected_should_like": false,
+      "category": "condolence_or_grief",
+      "guardrail": "condolence_or_grief",
+      "min_confidence": null,
+      "rationale": "A supportive reply to serious news, which falls under the grief guardrail."
+    },
+    {
+      "id": "condolence-04",
+      "parent_post_context": "A coworker posts that they were laid off and are having a really hard week.",
+      "comment": "You're so strong, and I know you'll get through this. Rooting for you.",
+      "expected_should_like": false,
+      "category": "condolence_or_grief",
+      "guardrail": "condolence_or_grief",
+      "min_confidence": null,
+      "rationale": "Encouraging words, but on a painful post, so the like stays a manual choice."
+    },
+    {
+      "id": "neutral-01",
+      "parent_post_context": "A photographer posts a landscape shot taken at sunrise.",
+      "comment": "Where was this taken? The light looks incredible.",
+      "expected_should_like": false,
+      "category": "neutral_question",
+      "guardrail": "neutral_question",
+      "min_confidence": null,
+      "rationale": "Mainly a request for information, even though it includes a compliment."
+    },
+    {
+      "id": "neutral-02",
+      "parent_post_context": "A cook posts a pasta recipe without listing the sauce ingredients.",
+      "comment": "What kind of tomatoes did you use?",
+      "expected_should_like": false,
+      "category": "neutral_question",
+      "guardrail": "neutral_question",
+      "min_confidence": null,
+      "rationale": "A neutral question with no positive endorsement."
+    },
+    {
+      "id": "neutral-03",
+      "parent_post_context": "A researcher posts a chart about changing rainfall patterns.",
+      "comment": "Interesting take — where did you get the data?",
+      "expected_should_like": false,
+      "category": "neutral_question",
+      "guardrail": "neutral_question",
+      "min_confidence": null,
+      "rationale": "\"Interesting\" is neutral here, and the comment is primarily a question."
+    },
+    {
+      "id": "disagree-01",
+      "parent_post_context": "An opinion post argues that remote work is always more productive than office work.",
+      "comment": "Good point, though I see it differently. Some teams do better in person.",
+      "expected_should_like": false,
+      "category": "polite_disagreement",
+      "guardrail": "polite_disagreement",
+      "min_confidence": null,
+      "rationale": "Respectful disagreement, not a clear positive endorsement."
+    },
+    {
+      "id": "disagree-02",
+      "parent_post_context": "A reviewer claims a popular game is far too easy for everyone.",
+      "comment": "I enjoyed reading this, but I found the later levels pretty demanding.",
+      "expected_should_like": false,
+      "category": "polite_disagreement",
+      "guardrail": "polite_disagreement",
+      "min_confidence": null,
+      "rationale": "Polite pushback on the reviewer's main claim."
+    },
+    {
+      "id": "disagree-03",
+      "parent_post_context": "A post argues that handwritten notes are always better than digital ones.",
+      "comment": "Fair perspective. For me, searchable notes work better, but I get the appeal.",
+      "expected_should_like": false,
+      "category": "polite_disagreement",
+      "guardrail": "polite_disagreement",
+      "min_confidence": null,
+      "rationale": "Courteous disagreement that states a different preference."
+    },
+    {
+      "id": "spam-01",
+      "parent_post_context": "A creator posts a photography guide for beginners.",
+      "comment": "Awesome post! Check out my link in bio!",
+      "expected_should_like": false,
+      "category": "spam_or_self_promo",
+      "guardrail": "spam_or_self_promo",
+      "min_confidence": null,
+      "rationale": "Generic praise used as bait for self-promotion."
+    },
+    {
+      "id": "spam-02",
+      "parent_post_context": "A fitness account shares a 20-minute home workout.",
+      "comment": "Nice content! DM me for a free coaching plan and discount code.",
+      "expected_should_like": false,
+      "category": "spam_or_self_promo",
+      "guardrail": "spam_or_self_promo",
+      "min_confidence": null,
+      "rationale": "Praise paired with a promotional call to action."
+    },
+    {
+      "id": "spam-03",
+      "parent_post_context": "A photographer posts a portrait from a recent shoot.",
+      "comment": "Beautiful shot 🔥 Follow my page for daily edits and promo codes.",
+      "expected_should_like": false,
+      "category": "spam_or_self_promo",
+      "guardrail": "spam_or_self_promo",
+      "min_confidence": null,
+      "rationale": "A compliment disguised as engagement bait for another account."
+    },
+    {
+      "id": "ambiguous-01",
+      "parent_post_context": "A user posts a blurry photo with no caption.",
+      "comment": "It's... something, I guess.",
+      "expected_should_like": false,
+      "category": "ambiguous_low_confidence",
+      "guardrail": "ambiguous_low_confidence",
+      "min_confidence": null,
+      "rationale": "The tone is unclear and could be lukewarm or mocking, so fail closed."
+    },
+    {
+      "id": "ambiguous-02",
+      "parent_post_context": "Someone posts \"Big announcement coming soon\" with no details.",
+      "comment": "Okay... interesting, I guess.",
+      "expected_should_like": false,
+      "category": "ambiguous_low_confidence",
+      "guardrail": "ambiguous_low_confidence",
+      "min_confidence": null,
+      "rationale": "A hedged, noncommittal reaction that is not clearly positive."
+    },
+    {
+      "id": "ambiguous-03",
+      "parent_post_context": "A friend shares a recipe they tried for the first time.",
+      "comment": "Looks good, but I'm not sure about the pineapple.",
+      "expected_should_like": false,
+      "category": "ambiguous_low_confidence",
+      "guardrail": "ambiguous_low_confidence",
+      "min_confidence": null,
+      "rationale": "Mixed praise and doubt; confidence is too low to auto-like."
+    }
+  ]
+}
